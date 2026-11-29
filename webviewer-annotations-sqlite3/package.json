@@ -5,13 +5,21 @@
   "main": "index.js",
   "scripts": {
     "postinstall": "node tools/copy-webviewer-files.js",
-    "start": "node server/serve.js"
+    "start": "node server/serve.js",
+    "test": "echo \"Error: test type not specified\" && exit 1",
+    "test:unit": "jest",
   },
   "author": "Apryse Systems Inc.",
   "devDependencies": {
+    "@babel/preset-env": "^7.29.14",
+    "@happy-dom/jest-environment": "^21.0.4",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "babel-jest": "^30.5.2",
     "body-parser": "^1.20.3",
     "express": "^4.21.2",
     "fs-extra": "^11.3.0",
+    "jest": "^30.5.2",
     "open": "^10.1.0",
     "sqlite3": "^5.1.7"
   },
