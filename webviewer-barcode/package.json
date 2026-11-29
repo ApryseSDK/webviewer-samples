@@ -13,24 +13,14 @@
     "react-scripts": "5.0.1"
   },
   "devDependencies": {
-    "@babel/preset-env": "^7.29.14",
-    "@babel/preset-react": "^7.29.7",
-    "@happy-dom/jest-environment": "^21.0.4",
-    "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11",
     "ajv": "^8.20.0",
-    "babel-jest": "^30.5.2",
     "download": "^8.0.0",
-    "fs-extra": "^11.3.6",
-    "jest": "^30.5.2"
+    "fs-extra": "^11.3.6"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "echo \"Error: test type not specified\" && exit 1",
-    "test:unit": "jest",
-    "test:e2e": "npx playwright install && npx playwright test --config=__tests__/config/playwright.config.ts",
-    "test:e2e:ui": "npx playwright install && npx playwright test --ui --config=__tests__/config/playwright.config.ts",
+    "test": "react-scripts test",
     "eject": "react-scripts eject",
     "postinstall": "node tools/copy-webviewer-files.js"
   },
