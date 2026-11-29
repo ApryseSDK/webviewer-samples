@@ -9,4 +9,5 @@ client/license-key.js
 
 # Testing
 coverage
+playwright-report
 test-results
