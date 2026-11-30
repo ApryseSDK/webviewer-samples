@@ -38,6 +38,12 @@
     "vitest": "^5.0.2",
     "webpack": "^5.111.1"
   },
+  "overrides": {
+    "zod": "4.6.7"
+  },
+  "resolutions": {
+    "zod": "4.6.7"
+  },
   "trustedDependencies": [
     "@parcel/watcher",
     "esbuild",
