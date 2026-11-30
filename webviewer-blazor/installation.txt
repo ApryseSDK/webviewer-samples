@@ -1,3 +1,11 @@
+This project requires .NET 11
+
+To run it on a development server, it needs a trusted HTTPS certificates.
+This can be done on Windows and MacOS using this command:
+===========================
+dotnet dev-certs https --trust
+===========================
+
 To install and run using npm:
 ===========================
 npm install

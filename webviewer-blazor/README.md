@@ -19,6 +19,12 @@ In order to set the license key, set `DEMO_KEY` in the `.env.example` file in th
 
 Before you begin, make sure your development environment includes the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) and [Node.js](https://nodejs.org/en/).
 
+To run the application on the development server, the local host needs to have a trusted HTTPS certificate. If it doesn't have one, it can be generated using the following command:
+
+```
+dotnet dev-certs https --trust
+```
+
 ## Install and Run
 
 In a terminal opened to the project directory, use the preferred package manager to install the dependencies and start the Blazor server. Installing the dependencies also copies the WebViewer files into `wwwroot/lib`.
