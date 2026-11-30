@@ -7,8 +7,9 @@ module.exports = {
   transform: {
     '\\.js$': ['babel-jest', { presets: [['@babel/preset-env', { targets: { node: 'current' }, modules: 'commonjs' }]] }],
   },
+  // tools/ only holds the postinstall script that copies the WebViewer files, so it is not measured.
   collectCoverage: true,
-  collectCoverageFrom: ['client/index.js', 'server/**/*.js', 'tools/**/*.js'],
+  collectCoverageFrom: ['client/index.js', 'server/**/*.js'],
   coverageThreshold: {
     global: { branches: 90, functions: 90, lines: 90, statements: 90 },
   },
