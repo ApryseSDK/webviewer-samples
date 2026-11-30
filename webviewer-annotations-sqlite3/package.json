@@ -27,5 +27,8 @@
   },
   "dependencies": {
     "@pdftron/webviewer": "^12.2.1"
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true
   }
 }
