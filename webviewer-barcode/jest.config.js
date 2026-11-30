@@ -19,8 +19,9 @@ module.exports = {
       },
     ],
   },
+  // tools/ only holds the postinstall script that copies the WebViewer files, so it is not measured.
   collectCoverage: true,
-  collectCoverageFrom: ['src/**/*.js', 'tools/**/*.js'],
+  collectCoverageFrom: ['src/**/*.js'],
   coverageThreshold: {
     global: { branches: 90, functions: 90, lines: 90, statements: 90 },
   },
