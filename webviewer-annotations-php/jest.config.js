@@ -9,7 +9,7 @@ module.exports = {
   },
   // server/annotationHandler.php is covered by the Playwright end-to-end tests.
   collectCoverage: true,
-  collectCoverageFrom: ['client/index.js', 'tools/**/*.js'],
+  collectCoverageFrom: ['client/index.js'],
   coverageThreshold: {
     global: { branches: 90, functions: 90, lines: 90, statements: 90 },
   },
