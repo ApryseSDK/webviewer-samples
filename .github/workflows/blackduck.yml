@@ -8,21 +8,9 @@ on:
       - webviewer-*/**
       - sync-templates.json
       - .github/workflows/blackduck.yml
-  pull_request:
-    paths:
-      - webviewer-*/**
-      - sync-templates.json
-      - .github/workflows/blackduck.yml
-  workflow_dispatch:
 
 permissions:
   contents: read
-
-# Cancel superseded runs on the same PR. Push and manual runs get a unique group, so a queued
-# push to main is never dropped (each push only scans the folders it changed).
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
 
 jobs:
   prepare:
@@ -40,8 +28,6 @@ jobs:
         shell: bash
         env:
           BEFORE_SHA: ${{ github.event.before }}
-          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           node <<'NODE'
           const fs = require('node:fs');
@@ -62,17 +48,12 @@ jobs:
             }
           }
 
-          // On push and pull request, scan only the listed folders that changed. Scan all listed
-          // folders on manual runs, when the diff base is unavailable, or when the folder list or
-          // this workflow changes.
+          // Scan only the listed folders that changed in the push. Scan all listed folders when the
+          // diff base is unavailable, or when the folder list or this workflow changes.
           let selected = folders;
-          const eventName = process.env.GITHUB_EVENT_NAME;
           let diffArgs;
-          if (eventName === 'push' && process.env.BEFORE_SHA && !/^0+$/.test(process.env.BEFORE_SHA)) {
+          if (process.env.BEFORE_SHA && !/^0+$/.test(process.env.BEFORE_SHA)) {
             diffArgs = [process.env.BEFORE_SHA, process.env.GITHUB_SHA];
-          } else if (eventName === 'pull_request' && process.env.PR_BASE_SHA && process.env.PR_HEAD_SHA) {
-            // Three-dot diff: only the changes the PR introduces, not changes that landed on the base since.
-            diffArgs = [`${process.env.PR_BASE_SHA}...${process.env.PR_HEAD_SHA}`];
           }
           if (diffArgs) {
             let changed;
@@ -94,9 +75,7 @@ jobs:
 
   blackduck-scan:
     needs: prepare
-    if: >-
-      needs.prepare.outputs.folders != '[]' &&
-      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: needs.prepare.outputs.folders != '[]'
     name: Black Duck scan ${{ matrix.sample }}
     runs-on: windows-latest
     strategy:
@@ -131,7 +110,8 @@ jobs:
         env:
           BLACKDUCK_TOKEN: ${{ secrets.BLACKDUCK_TOKEN }}
           BLACKDUCK_PROJECT: ${{ github.event.repository.name }}-${{ matrix.sample }}
-          BLACKDUCK_VERSION: ${{ github.head_ref || github.ref_name }}
+          # Use a single fixed version per project; the active version count is limited by the license.
+          BLACKDUCK_VERSION: main
           DETECT_LATEST_RELEASE_VERSION: 12.1.0
         run: |
           $ErrorActionPreference = 'Stop'
