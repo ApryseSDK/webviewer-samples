@@ -21,6 +21,6 @@
     "jest": "^30.5.2"
   },
   "dependencies": {
-    "@pdftron/webviewer": "^12.2.1"
+    "@pdftron/webviewer": "^12.3.0"
   }
 }

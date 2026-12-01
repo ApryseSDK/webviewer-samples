@@ -91,7 +91,8 @@ jobs:
     needs: discover-e2e-projects
     if: needs.discover-e2e-projects.outputs.count != '0'
     # IIS Express is Windows-only, so the ASP.NET project must run on a Windows runner.
-    runs-on: ${{ matrix.project == 'webviewer-annotations-aspnet' && 'windows-latest' || 'ubuntu-latest' }}
+    # Ubuntu is pinned to 24.04 because Playwright cannot install browser dependencies on ubuntu-latest (26.04).
+    runs-on: ${{ matrix.project == 'webviewer-annotations-aspnet' && 'windows-latest' || 'ubuntu-24.04' }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJson(needs.discover-e2e-projects.outputs.matrix) }}
