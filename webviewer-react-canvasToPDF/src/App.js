@@ -114,21 +114,21 @@ const App = () => {
           ctx.fillRect(0, 0, annotWidth, annotHeight);
           ctx.lineWidth = 1;
 
-          var hueStart = rnd(0, 360);
-          var triSide = 40;
-          var halfSide = triSide / 2;
-          var rowHeight = Math.floor(triSide * heightScale);
-          var columns = Math.ceil(canvasWidth / triSide) + 1;
-          var rows = Math.ceil(canvasHeight / rowHeight);
+          const hueStart = rnd(0, 360);
+          const triSide = 40;
+          const halfSide = triSide / 2;
+          const rowHeight = Math.floor(triSide * heightScale);
+          const columns = Math.ceil(canvasWidth / triSide) + 1;
+          const rows = Math.ceil(canvasHeight / rowHeight);
 
-          var col, row;
+          let col, row;
           for (row = 0; row < rows; row++) {
-            var hue = hueStart + row * 3;
+            const hue = hueStart + row * 3;
 
             for (col = 0; col < columns; col++) {
-              var x = col * triSide;
+              let x = col * triSide;
               const y = row * rowHeight;
-              var clr;
+              let clr;
 
               if (row % 2 !== 0) {
                 x -= halfSide;

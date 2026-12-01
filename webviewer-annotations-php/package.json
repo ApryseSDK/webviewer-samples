@@ -4,11 +4,21 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "postinstall": "node tools/copy-webviewer-files.js"
+    "postinstall": "node tools/copy-webviewer-files.js",
+    "test": "echo \"Error: test type not specified\" && exit 1",
+    "test:unit": "jest",
+    "test:e2e": "npx playwright install && npx playwright test --config=__tests__/config/playwright.config.ts",
+    "test:e2e:ui": "npx playwright install && npx playwright test --ui --config=__tests__/config/playwright.config.ts"
   },
   "author": "Apryse Systems Inc.",
   "devDependencies": {
-    "fs-extra": "^11.3.0"
+    "@babel/preset-env": "^7.29.14",
+    "@happy-dom/jest-environment": "^21.0.4",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "babel-jest": "^30.5.2",
+    "fs-extra": "^11.3.0",
+    "jest": "^30.5.2"
   },
   "dependencies": {
     "@pdftron/webviewer": "^12.3.0"
