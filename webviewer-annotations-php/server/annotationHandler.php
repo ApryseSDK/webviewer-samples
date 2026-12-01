@@ -27,7 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   // Resolve the real path and make sure it stays inside the xfdf folder
   $xfdf_dir = realpath("xfdf");
   $real_xfdf_file = realpath($xfdf_file);
-  if ($real_xfdf_file !== false && strpos($real_xfdf_file, $xfdf_dir.DIRECTORY_SEPARATOR) === 0) {
+  // realpath() results are cached by long-running PHP processes, so also check that the file still exists
+  if ($real_xfdf_file !== false && is_file($real_xfdf_file) && strpos($real_xfdf_file, $xfdf_dir.DIRECTORY_SEPARATOR) === 0) {
     // Read from the XFDF file and send the string as a response
     $xfdf_string = file_get_contents($real_xfdf_file);
     header("HTTP/1.1 200 OK");

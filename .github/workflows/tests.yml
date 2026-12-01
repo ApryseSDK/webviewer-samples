@@ -114,6 +114,12 @@ jobs:
         shell: bash
         run: npm ci --ignore-scripts
 
+      - name: Build sqlite3 native binding
+        # npm ci --ignore-scripts skips sqlite3's install script, which fetches/builds node_sqlite3.node.
+        if: matrix.project == 'webviewer-annotations-sqlite3'
+        shell: bash
+        run: npm rebuild sqlite3
+
       - name: Install Playwright browsers
         run: ./node_modules/.bin/playwright install --with-deps
 
