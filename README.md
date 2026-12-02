@@ -5,7 +5,7 @@ A curated collection of Apryse WebViewer SDK examples showcasing common integrat
 WebViewer is a JavaScript document SDK with a responsive UI for viewing, editing, annotating, and manipulating PDFs and other supported document types, including native DOCX and XSLX editing. Each sample focuses on a particular integration or capability; the sample’s own README is the source of truth for its prerequisites, setup, license configuration, and backend requirements.
 
 * [WebViewer documentation](https://docs.apryse.com/web)
-* [Get a trial key](https://dev.apryse.com/)
+* [WebViewer demo](https://showcase.apryse.com/)
 * [Apryse Support](https://apryse.com/support)
 
 ## Get started
