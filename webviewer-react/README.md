@@ -6,7 +6,6 @@ Apryse WebViewer is a JavaScript document SDK with a responsive UI for viewing, 
 * [Build a React PDF viewer with WebViewer and Vite](https://docs.apryse.com/web/get-started/libraries-and-frameworks/react)  - Documentation
 * [Better Document Workflows with WebViewer in React](https://www.youtube.com/watch?v=e8jNlF6sKUE&t=108s) - Video
 * [WebViewer demo](https://showcase.apryse.com/)
-* [Get a trial key](https://dev.apryse.com/)
 
 The WebViewer SDK supports broader document workflows; this starter specifically loads a sample PDF and adds a rectangle annotation. For capabilities such as form filling, signing, other supported document types, or deployment options, see the documentation and the other samples in the repository.
 
