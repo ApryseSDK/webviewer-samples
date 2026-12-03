@@ -1,89 +1,88 @@
-# WebViewer sample code
+# Apryse WebViewer sample projects
 
-A collection of sample projects for the [Apryse WebViewer SDK](https://apryse.com/products/webviewer).
+A curated collection of Apryse WebViewer SDK examples showcasing common integration scenarios and advanced features. Use these projects to learn how to integrate WebViewer add a PDF viewer, document-viewing/editing experience into web applications across a variety of frameworks and platforms and accelerate development with proven implementation patterns.
 
-## Need Technical Support?
+WebViewer is a JavaScript document SDK with a responsive UI for viewing, editing, annotating, and manipulating PDFs and other supported document types, including native DOCX and XSLX editing. Each sample focuses on a particular integration or capability; the sample’s own README is the source of truth for its prerequisites, setup, license configuration, and backend requirements.
 
-Our repositories are actively maintained, but for technical questions—such as those related to samples, SDKs, APIs, and other content—we recommend using our dedicated support channels.
-
-Please post your question on our support forum for trial-related technical assistance:
-🔗 https://apryse.com/support – Trial Tech Support
+* [WebViewer documentation](https://docs.apryse.com/web)
+* [WebViewer demo](https://showcase.apryse.com/)
+* [Apryse Support](https://apryse.com/support)
 
 ## Get started
 
-1. Clone this repository
+Clone the repository, choose a sample directory, and follow the README in that directory. For example, to test a React sample choose `webviewer-react`:
+
 
 ```bash
 git clone --depth=1 https://github.com/ApryseSDK/webviewer-samples.git
 cd webviewer-samples
+cd webviewer-react
 ```
 
-2. Navigate to the sample you want to run. A list of available samples can be found below
+The last command is an example. Replace `webviewer-react` with the sample you want to run. Samples use different frameworks, runtimes, package managers, and services, so there is no single install command that applies to every project.
 
-```bash
-cd webviewer-nextjs-14
-```
+## Framework and platform samples
 
-3. Follow the instructions in the sample's README
+These projects show how to integrate WebViewer into different application stacks. Follow each project’s README for its exact setup.
 
-## Samples
+* [webviewer-react](./webviewer-react/) — React application; see the [React PDF viewer guide](https://docs.apryse.com/web/get-started/libraries-and-frameworks/react).
+* [webviewer-nextjs](./webviewer-nextjs/) — Next.js application.
+* [webviewer-typescript](./webviewer-typescript/) — TypeScript application.
+* [webviewer-angular](./webviewer-angular/) — Angular application.
+* [webviewer-svelte](./webviewer-svelte/) — Svelte application.
+* [webviewer-vue](./webviewer-vue/) — Vue application.
+* [webviewer-js](./webviewer-js/) — vanilla JavaScript application.
+* [webviewer-jquery](./webviewer-jquery/) — jQuery application.
+* [webviewer-electron](./webviewer-electron/) — Electron application.
+* [webviewer-nuxtjs](./webviewer-nuxtjs/) — Nuxt.js application.
+* [webviewer-flutter](./webviewer-flutter/) — Flutter application.
+* [webviewer-blazor](./webviewer-blazor/) — Blazor application.
+* [webviewer-blazor-wasm](./webviewer-blazor-wasm/) — Blazor WebAssembly application.
+* [webviewer-tomcat-java](https://github.com/ApryseSDK/webviewer-samples/blob/main/webviewer-tomcat-java) - Integrate WebViewer in a Java Tomcat application
+* [webviewer-winforms](https://github.com/ApryseSDK/webviewer-samples/blob/main/webviewer-winforms) - Integrate WebViewer in a WinForms application
 
-Below is a list of all available samples.
+## Third-party integrations
 
-### Getting Started with WebViewer
-Samples showing how to get started with WebViewer in different environments.
+* [webviewer-salesforce](./webviewer-salesforce/) — integrate WebViewer in Salesforce.
+* [webviewer-salesforce-attachments](./webviewer-salesforce-attachments/) — view Salesforce record attachments in WebViewer.
+* [webviewer-mendix](./webviewer-mendix/) — integrate WebViewer in a Mendix low-code application.
+* [webviewer-mendix-module](./webviewer-mendix-module/) — server-side Mendix module for WebViewer.
+* [webviewer-microsoft-teams](./webviewer-microsoft-teams/) — integrate WebViewer in a Microsoft Teams project.
+* [webviewer-powerapps-component](./webviewer-powerapps-component/) — WebViewer PowerApps component.
 
-- [webviewer-react](./webviewer-react) - Integrate WebViewer in a React application
-- [webviewer-nextjs](./webviewer-nextjs) - Integrate WebViewer in a Next.js application
-- [webviewer-typescript](./webviewer-typescript) - Integrate WebViewer in a TypeScript project
-- [webviewer-angular](./webviewer-angular) - Integrate WebViewer in an Angular application
-- [webviewer-svelte](./webviewer-svelte) - Integrate WebViewer in a Svelte application
-- [webviewer-vue](./webviewer-vue) - Integrate WebViewer in a Vue application
-- [webviewer-js](./webviewer-js) - Integrate WebViewer in a vanilla JavaScript application
-- [webviewer-jquery](./webviewer-jquery) - Integrate WebViewer in a jQuery application
-- [webviewer-electron](./webviewer-electron) - Integrate WebViewer in an Electron application
-- [webviewer-nuxtjs](./webviewer-nuxtjs) - Integrate WebViewer in a Nuxt.js application
-- [webviewer-flutter](./webviewer-flutter) - Integrate WebViewer in a Flutter application
-- [webviewer-blazor](./webviewer-blazor) - Integrate WebViewer in a Blazor application
-- [webviewer-blazor-wasm](./webviewer-blazor-wasm) - Integrate WebViewer in a Blazor application
-- [webviewer-tomcat-java](./webviewer-tomcat-java) - Integrate WebViewer in a Java Tomcat application
-- [webviewer-winforms](./webviewer-winforms) - Integrate WebViewer in a WinForms application
+## Feature samples
 
-### 3rd Party Integrations
-Samples showing how to integrate and use WebViewer in 3rd party platforms.
+These examples focus on particular WebViewer workflows. Some require a backend, database, or additional setup; check their individual READMEs.
 
-- [webviewer-salesforce](./webviewer-salesforce) - Integrate WebViewer in Salesforce
-- [webviewer-salesforce-attachments](./webviewer-salesforce-attachments) - View Salesforce record attachments in WebViewer
-- [webviewer-mendix](./webviewer-mendix) - Integrate WebViewer into a Mendix low-code app
-- [webviewer-mendix-module](./webviewer-mendix-module) - Server side Mendix module for WebViewer
-- [webviewer-microsoft-teams](./webviewer-microsoft-teams) - Integrate WebViewer into a Microsoft Teams project
-- [webviewer-powerapps-component](./webviewer-powerapps-component) - Integrate WebViewer into a PowerApps component
+* [webviewer-custom-ui](./webviewer-custom-ui/) — create a custom WebViewer UI.
+* [webviewer-realtime-collaboration-sqlite3](./webviewer-realtime-collaboration-sqlite3/) — real-time collaboration using SQLite3.
+* [webviewer-generate-docx](./webviewer-generate-docx/) — generate DOCX documents with WebViewer.
+* [webviewer-cors](./webviewer-cors/) — serve WebViewer assets from another domain, such as a CDN.
+* [webviewer-server-side-search](./webviewer-server-side-search/) — replace the default client-side search with server-side search.
+* [webviewer-offline](./webviewer-offline/) — load WebViewer offline with a service worker.
+* [webviewer-document-merge](./webviewer-document-merge/) — merge documents with WebViewer.
+* [webviewer-annotations-aspnet](./webviewer-annotations-aspnet/) — save and load annotations through files with an ASP.NET backend.
+* [webviewer-annotations-document](./webviewer-annotations-document/) — save and load annotations through files with a Node.js backend.
+* [webviewer-annotations-nodejs](./webviewer-annotations-nodejs/) — save and load annotations through files with a Node.js backend.
+* [webviewer-annotations-php](./webviewer-annotations-php/) — save and load annotations with a PHP backend.
+* [webviewer-annotations-sqlite3](./webviewer-annotations-sqlite3/) — save annotations in an SQLite3 database with a Node.js backend.
+* [webviewer-user-bookmarks-nodejs](./webviewer-user-bookmarks-nodejs/) — save and load user bookmarks with a Node.js backend.
+* [webviewer-barcode](./webviewer-barcode/) — barcode generation with WebViewer.
+* [webviewer-sign-app](./webviewer-sign-app/) — sign PDF fields with multiple local users.
+* [webviewer-range-request](./webviewer-range-request/) — configure backend range requests for loading linearized PDFs.
+* [webviewer-react-canvasToPDF](./webviewer-react-canvasToPDF/) — export a canvas to PDF from a React sample. This is separate from the basic React viewer sample.
+* [webviewer-stamp-creation](./webviewer-stamp-creation/) — create a stamp designer that turns PDF content into vectorized stamps.
 
-### WebViewer Features
-Samples showing how to use various WebViewer features.
+## Artificial intelligence samples
 
-- [webviewer-custom-ui](./webviewer-custom-ui) - Learn how to create a custom UI for WebViewer
-- [webviewer-realtime-collaboration-sqlite3](./webviewer-realtime-collaboration-sqlite3) - Implement a real-time collaboration feature using SQLite3
-- [webviewer-generate-docx](./webviewer-generate-docx) - Generate DOCX documents with WebViewer
-- [webviewer-cors](./webviewer-cors) - Learn how to serve WebViewer assets from a different domain (CDN, etc)
-- [webviewer-server-side-search](./webviewer-server-side-search) - Override the default client search with a server-side search
-- [webviewer-offline](./webviewer-offline) - Load WebViewer offline with a service worker
-- [webviewer-document-merge](./webviewer-document-merge) - Learn how to merge documents with WebViewer
-- [webviewer-annotations-aspnet](./webviewer-annotations-aspnet) - Save and load annotations through files with an ASP.NET backend
-- [webviewer-annotations-document](./webviewer-annotations-document) - Save and load annotations through files with a Node.js backend
-- [webviewer-annotations-nodejs](./webviewer-annotations-nodejs) - Save and load annotations through files with a Node.js backend
-- [webviewer-annotations-php](./webviewer-annotations-php) - Save and load annotations with a PHP backend
-- [webviewer-annotations-sqlite3](./webviewer-annotations-sqlite3) - Save annotations into an SQLite3 database with a Node.js backend
-- [webviewer-user-bookmarks-nodejs](./webviewer-user-bookmarks-nodejs) - Save and load user bookmarks with a Node.js backend
-- [webviewer-barcode](./webviewer-barcode) - Barcode generation with WebViewer
-- [webviewer-sign-app](./webviewer-sign-app) - Sign PDF fields with multiple local users using WebViewer
-- [webviewer-range-request](./webviewer-range-request) - Setup range requests on the backend server for loading linearized PDFs in the WebViewer
-- [webviewer-react-canvasToPDF](./webviewer-react-canvasToPDF) - Export a canvas to PDF with WebViewer
-- [webviewer-stamp-creation](./webviewer-stamp-creation/) - Create a Stamp Designer that turns PDF into vectorized stamps with WebViewer
+* [webviewer-ask-ai](./webviewer-ask-ai/) — chat-based PDF Q&amp;A, document and selected-text summaries, keyword extraction, and contextual prompts.
+* [webviewer-redaction-ai](./webviewer-redaction-ai/) — identify and apply redactions to personal information in a PDF.
 
-### Artificial Intelligence
-Samples showing how to integrate WebViewer with Artificial Intelligence.
+## Before you run a sample
 
-- [webviewer-ask-ai](./webviewer-ask-ai) - Enable chat-based Q&A, document and selected-text summarization, keyword extraction, and contextual prompts that lets users ask questions about their PDFs
-- [webviewer-redaction-ai](./webviewer-redaction-ai) - Identify and apply redaction of the personal information in the provided PDF
+* See the sample README for where to configure your license key and [get a trial key](https://dev.apryse.com/).  NOTE: Demo can still run a limited 7-day trial version until a key is required.
+
+* Do not commit a real license key or other credentials. Front-end environment variables are exposed to browser code and must not be treated as secrets.
+* Some samples use a backend service, database, or platform-specific tooling. These requirements are documented per sample and are not part of every WebViewer integration.
+* If you have a technical question about a sample, SDK, or API, contact [Apryse Support](https://apryse.com/support).
 
