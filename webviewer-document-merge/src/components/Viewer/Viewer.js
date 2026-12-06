@@ -1,15 +1,15 @@
-import React, { useRef, useEffect } from 'react';
+import { useRef, useEffect, useId } from 'react';
 import WebViewer from '@pdftron/webviewer';
 
 const Viewer = ({ docToLoad }) => {
   const viewer = useRef(null);
+  const viewerId = `webviewer-${useId().replaceAll(":", '')}`;
 
   useEffect(() => {
-    WebViewer.Iframe(
+    void WebViewer(
       {
         path: '/lib/webviewer',
         initialDoc: docToLoad,
-        ui: 'legacy',
         loadAsPDF: true,
         enableFilePicker: true,
       },
@@ -22,13 +22,12 @@ const Viewer = ({ docToLoad }) => {
         'ThumbnailMultiselect',
         'MultipleViewerMerging',
       ]);
-      instance.UI.enableElements(['documentControl']);
-      instance.UI.openElements(['leftPanel']);
+      instance.UI.openElements(['tabPanel']);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  return <div className="webviewer" ref={viewer}></div>;
+  return <div id={viewerId} className="webviewer" ref={viewer}></div>;
 };
 
 export default Viewer;

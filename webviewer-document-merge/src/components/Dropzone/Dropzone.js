@@ -1,10 +1,11 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './styles.css';
 
 const Dropzone = () => {
   const dropRef = useRef(null);
-  const [docs, addDocument] = useState([]);
-  const [thumbArray, addThumbToArray] = useState([]);
+  const [docs, setDocs] = useState([]);
+  const [thumbArray, setThumbArray] = useState([]);
+  const nextThumbId = useRef(0);
 
   useEffect(() => {
     if (docs.length >= 1) {
@@ -12,10 +13,10 @@ const Dropzone = () => {
       const loadDocumentAndThumb = async () => {
         const doc = await Core.createDocument(docs[docs.length - 1]);
         doc.loadThumbnail(1, (thumbnail) => {
-          addThumbToArray([...thumbArray, thumbnail]);
+          setThumbArray([...thumbArray, { id: nextThumbId.current++, thumbnail }]);
         });
       }
-      loadDocumentAndThumb();
+      void loadDocumentAndThumb();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [docs]);
@@ -23,20 +24,20 @@ const Dropzone = () => {
   const mergeDocuments = async () => {
     const Core = window.instance.Core;
     if (docs.length > 0) {
-      const doc = await Core.createDocument(docs[0]);
-      let i;
-      for (i = 1; i < docs.length; i++) {
-        let doc2 = await Core.createDocument(docs[i]);
-        await doc.insertPages(doc2);
-      }
+      // Load all documents in parallel, then append pages sequentially to preserve order.
+      const [doc, ...docsToMerge] = await Promise.all(docs.map(d => Core.createDocument(d)));
+      await docsToMerge.reduce(
+        (previous, docToMerge) => previous.then(() => doc.insertPages(docToMerge)),
+        Promise.resolve()
+      );
 
       const data = await doc.getFileData();
       const arr = new Uint8Array(data);
       const blob = new Blob([arr], { type: 'application/pdf' });
       downloadBlob(blob);
     }
-    addDocument([]);
-    addThumbToArray([]);
+    setDocs([]);
+    setThumbArray([]);
   };
 
   const downloadBlob = (blob) => {
@@ -48,28 +49,29 @@ const Dropzone = () => {
     a.click();
     setTimeout(() => {
       window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
+      a.remove();
     }, 0);
   };
 
   const onDropEvent = (ev) => {
     ev.preventDefault();
     const viewerID = ev.dataTransfer.getData('dataTransferWebViewerFrame');
-    const otherWebViewerIframe = window.parent.document.querySelector(
-      `#${viewerID}`,
-    );
-    if (!otherWebViewerIframe) {
+    const otherWebViewer = viewerID && document.getElementById(viewerID);
+    if (!otherWebViewer) {
       console.warn('Could not find other instance of WebViewer');
+      return;
     }
 
-    const extractedDataPromise =
-      otherWebViewerIframe.contentWindow.extractedDataPromise;
+    // WebViewer as a web component stores extracted pages on the main window.
+    const sourceWindow = otherWebViewer.contentWindow || window;
+    const extractedDataPromise = sourceWindow.extractedDataPromise;
     if (!extractedDataPromise) {
       console.warn('Could not retrieve data from other instance of WebViewer');
+      return;
     }
 
     extractedDataPromise.then(docToMerge => {
-      addDocument([...docs, docToMerge]);
+      setDocs([...docs, docToMerge]);
     });
   };
 
@@ -90,8 +92,8 @@ const Dropzone = () => {
         <button onClick={mergeDocuments}>Download</button>
       </div>
       <div className="list">
-        {thumbArray.map((thumb, i) => {
-          return <img key={i} src={thumb.toDataURL()} alt={i} />
+        {thumbArray.map(({ id, thumbnail }, i) => {
+          return <img key={id} src={thumbnail.toDataURL()} alt={i} />
         })}
       </div>
     </div>
