@@ -22,7 +22,7 @@ const Viewer = ({ docToLoad }) => {
         'ThumbnailMultiselect',
         'MultipleViewerMerging',
       ]);
-      instance.UI.openElements(['leftPanel']);
+      instance.UI.openElements(['tabPanel']);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
