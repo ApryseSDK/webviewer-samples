@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './styles.css';
 
 const Dropzone = () => {
@@ -55,17 +55,18 @@ const Dropzone = () => {
   const onDropEvent = (ev) => {
     ev.preventDefault();
     const viewerID = ev.dataTransfer.getData('dataTransferWebViewerFrame');
-    const otherWebViewerIframe = window.parent.document.querySelector(
-      `#${viewerID}`,
-    );
-    if (!otherWebViewerIframe) {
+    const otherWebViewer = viewerID && document.getElementById(viewerID);
+    if (!otherWebViewer) {
       console.warn('Could not find other instance of WebViewer');
+      return;
     }
 
-    const extractedDataPromise =
-      otherWebViewerIframe.contentWindow.extractedDataPromise;
+    // WebViewer as a web component stores extracted pages on the main window.
+    const sourceWindow = otherWebViewer.contentWindow || window;
+    const extractedDataPromise = sourceWindow.extractedDataPromise;
     if (!extractedDataPromise) {
       console.warn('Could not retrieve data from other instance of WebViewer');
+      return;
     }
 
     extractedDataPromise.then(docToMerge => {
