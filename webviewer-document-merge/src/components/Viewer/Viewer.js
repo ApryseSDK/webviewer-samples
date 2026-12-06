@@ -5,11 +5,10 @@ const Viewer = ({ docToLoad }) => {
   const viewer = useRef(null);
 
   useEffect(() => {
-    WebViewer.Iframe(
+    void WebViewer(
       {
         path: '/lib/webviewer',
         initialDoc: docToLoad,
-        ui: 'legacy',
         loadAsPDF: true,
         enableFilePicker: true,
       },
@@ -22,7 +21,6 @@ const Viewer = ({ docToLoad }) => {
         'ThumbnailMultiselect',
         'MultipleViewerMerging',
       ]);
-      instance.UI.enableElements(['documentControl']);
       instance.UI.openElements(['leftPanel']);
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
