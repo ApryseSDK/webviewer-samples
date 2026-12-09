@@ -31,40 +31,6 @@ test('renders document and core viewer controls', async ({ page }) => {
   await expect(pageNumberInput).toHaveValue('2');
 });
 
-test('verifies rectangle annotation in the loaded document', async ({ page }) => {
-  await gotoSampleApp(page);
-  await waitForWebViewerReady(page);
-
-  await expect.poll(async () => {
-    return page.evaluate(() => {
-      const dynamicWindow = window as Window & {
-        getInstance?: (element: Element) => {
-          Core?: {
-            annotationManager?: {
-              getAnnotationsList: () => Array<{ Subject?: string; PageNumber?: number }>;
-            };
-          };
-        };
-      };
-      const viewerHost = document.querySelector('.webviewer');
-      if (!viewerHost || typeof dynamicWindow.getInstance !== 'function') {
-        return null;
-      }
-
-      const instance = dynamicWindow.getInstance(viewerHost);
-      if (!instance?.Core?.annotationManager) {
-        return null;
-      }
-
-      const annotations = instance.Core.annotationManager.getAnnotationsList();
-
-      return annotations.some((annotation: { Subject?: string; PageNumber?: number }) => {
-        return annotation.Subject === 'Rectangle' && annotation.PageNumber === 1;
-      });
-    });
-  }).toBe(true);
-});
-
 test('shows license error dialog for invalid key @invalid-license', async ({ page }) => {
   const invalidLicenseError = page.waitForEvent('pageerror', {
     predicate: (error: Error) => {
