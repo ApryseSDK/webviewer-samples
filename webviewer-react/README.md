@@ -53,31 +53,6 @@ Restart the dev server after changing environment variables. Keep `.env.local` a
 
 From the `webviewer-react` directory, install dependencies with your preferred package manager:
 
-```bash
-npm install
-# or
-pnpm install
-# or
-yarn
-# or
-bun install
-```
-
-Start the Vite development server:
-
-```bash
-npm run dev
-# or
-pnpm dev
-# or
-yarn dev
-# or
-bun run dev
-```
-
-----
-NOTE: A better developer experience is to keep the package manager commands together as below:
-
 ## Using npm
 
 ```
