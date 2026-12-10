@@ -22,33 +22,22 @@ const App = () => {
       viewerElement,
     ).then((instance: WebViewerInstance) => {
       if (isUnmounted) {
-        instance.UI.dispose();
-        return;
+        return instance.UI.dispose();
       }
 
       webViewerInstance = instance;
 
       // Access WebViewer instance here
-      const { documentViewer, annotationManager, Annotations } = instance.Core;
+      const { documentViewer } = instance.Core;
 
-      // Example: Add a rectangle annotation to the first page when the document is loaded
+      // Example: If you want to work with the document, you would typically do it once the documentLoaded event has fired
       onDocumentLoaded = () => {
-        const rectangleAnnot = new Annotations.RectangleAnnotation({
-          PageNumber: 1,
-          // values are in page coordinates with (0, 0) in the top left
-          X: 100,
-          Y: 150,
-          Width: 200,
-          Height: 50,
-          Author: annotationManager.getCurrentUser()
-        });
-
-        annotationManager.addAnnotation(rectangleAnnot);
-        // Need to draw the annotation otherwise it won't show up until the page is refreshed
-        annotationManager.redrawAnnotation(rectangleAnnot);
+        // You can add annotations, or work with the document in many other ways
       };
 
       documentViewer.addEventListener('documentLoaded', onDocumentLoaded);
+    }).catch((error: unknown) => {
+      console.error('Failed to initialize WebViewer', error);
     });
 
     return () => {
@@ -59,7 +48,9 @@ const App = () => {
           webViewerInstance.Core.documentViewer.removeEventListener('documentLoaded', onDocumentLoaded);
         }
 
-        webViewerInstance.UI.dispose();
+        webViewerInstance.UI.dispose().catch((error: unknown) => {
+          console.error('Failed to dispose WebViewer', error);
+        });
       }
     };
   }, []);
