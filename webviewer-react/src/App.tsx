@@ -48,7 +48,9 @@ const App = () => {
           webViewerInstance.Core.documentViewer.removeEventListener('documentLoaded', onDocumentLoaded);
         }
 
-        webViewerInstance.UI.dispose();
+        webViewerInstance.UI.dispose().catch((error: unknown) => {
+          console.error('Failed to dispose WebViewer', error);
+        });
       }
     };
   }, []);
