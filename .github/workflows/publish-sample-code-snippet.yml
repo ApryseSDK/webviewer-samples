@@ -1,0 +1,137 @@
+name: Publish Sample Code Snippet
+
+on:
+  workflow_dispatch:
+    inputs:
+      sample_name:
+        description: "Sample folder name (e.g. webviewer-react)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  TARGET_REPO: hussam-apryse/my-sandbox
+  TARGET_DIR: sample-code-snippets
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: source
+
+      - name: Checkout target repository
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.TARGET_REPO }}
+          token: ${{ secrets.SANDBOX_REPO_TOKEN }}
+          path: target
+
+      - name: Generate markdown
+        env:
+          SAMPLE_NAME: ${{ inputs.sample_name }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$SAMPLE_NAME" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::Invalid sample name '$SAMPLE_NAME'."
+            exit 1
+          fi
+
+          SOURCE_JSON="source/$SAMPLE_NAME/mainsamplesource.json"
+          if [ ! -f "$SOURCE_JSON" ]; then
+            echo "::error::'$SOURCE_JSON' does not exist."
+            exit 1
+          fi
+
+          mapfile -t PATHS < <(jq -r '.files[].path' "$SOURCE_JSON")
+          if [ "${#PATHS[@]}" -eq 0 ]; then
+            echo "::error::No file paths listed in '$SOURCE_JSON'."
+            exit 1
+          fi
+
+          declare -A SEEN
+
+          for ENTRY in "${PATHS[@]}"; do
+            # Paths look like "<owner>/<repo>/refs/heads/<branch>/<file path>"
+            REPO_PATH=$(echo "$ENTRY" | cut -d/ -f6-)
+            FILE="source/$REPO_PATH"
+            if [ ! -f "$FILE" ]; then
+              echo "::error::Referenced file '$REPO_PATH' does not exist."
+              exit 1
+            fi
+
+            # Group files under a "client" or "server" folder in the sample into matching subfolders
+            SUBDIR=""
+            IFS=/ read -ra SEGMENTS <<< "$(dirname "${REPO_PATH#*/}")"
+            for SEGMENT in "${SEGMENTS[@]}"; do
+              if [ "$SEGMENT" = "client" ] || [ "$SEGMENT" = "server" ]; then
+                SUBDIR="$SEGMENT"
+                break
+              fi
+            done
+
+            FILE_NAME=$(basename "$FILE")
+            OUTPUT_DIR="target/$TARGET_DIR/$SAMPLE_NAME${SUBDIR:+/$SUBDIR}"
+            OUTPUT="$OUTPUT_DIR/$FILE_NAME.md"
+            if [ -n "${SEEN[$OUTPUT]:-}" ]; then
+              echo "::error::'$REPO_PATH' and '${SEEN[$OUTPUT]}' would both be written to '$OUTPUT'."
+              exit 1
+            fi
+            SEEN[$OUTPUT]="$REPO_PATH"
+            mkdir -p "$OUTPUT_DIR"
+
+            case "${FILE##*.}" in
+              js|jsx|mjs|cjs) LANG=javascript ;;
+              ts|tsx)         LANG=typescript ;;
+              cs)             LANG=csharp ;;
+              razor)          LANG=razor ;;
+              java)           LANG=java ;;
+              php)            LANG=php ;;
+              dart)           LANG=dart ;;
+              vue)            LANG=vue ;;
+              svelte)         LANG=svelte ;;
+              html)           LANG=html ;;
+              css)            LANG=css ;;
+              json)           LANG=json ;;
+              xml)            LANG=xml ;;
+              *)              LANG="" ;;
+            esac
+
+            # Use a fence longer than any backtick run inside the file
+            LONGEST=$( (grep -o '`\+' "$FILE" || true) | awk '{ if (length > max) max = length } END { print max + 0 }')
+            FENCE_LEN=$(( LONGEST >= 3 ? LONGEST + 1 : 3 ))
+            FENCE=$(printf '`%.0s' $(seq 1 "$FENCE_LEN"))
+
+            {
+              echo "# $FILE_NAME"
+              echo
+              echo "Source: \`$REPO_PATH\`"
+              echo
+              echo "${FENCE}${LANG}"
+              cat "$FILE"
+              if [ -n "$(tail -c1 "$FILE")" ]; then echo; fi
+              echo "$FENCE"
+            } > "$OUTPUT"
+
+            echo "Generated $OUTPUT"
+          done
+
+      - name: Commit and push
+        working-directory: target
+        env:
+          SAMPLE_NAME: ${{ inputs.sample_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$TARGET_DIR/$SAMPLE_NAME"
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Update code snippet for $SAMPLE_NAME"
+          git push
