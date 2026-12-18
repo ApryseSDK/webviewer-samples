@@ -27,7 +27,7 @@ const SearchContainer = (props) => {
     if (activeResultIndex >= 0 && activeResultIndex < searchResults.length) {
       documentViewer.setActiveSearchResult(searchResults[activeResultIndex]);
     }
-  }, [ activeResultIndex ]);
+  }, [ activeResultIndex, searchResults, documentViewer ]);
 
   /**
    * Side-effect function that invokes `documentViewer.textSearchInit`, and stores
